@@ -9,7 +9,6 @@ from match import create_match, get_match, submit_choice, set_players, start_inn
 from solo import join_solo, leave_solo, solo_teams, start_solo
 from team import claim_host, join_team, team_list, begin_team_match, choose_toss, select_batting, captain
 from scoreboard import render_scoreboard
-from auction import open_auction, join_auction, nominate, bid, close_auction
 from tournament import create_tournament, join_tournament, list_tournaments
 from media import save_media, get_media
 logging.basicConfig(level=logging.INFO)
