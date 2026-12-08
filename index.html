@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elite Cricket Bot · Mini</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif}*{box-sizing:border-box}
+body{margin:0;background:#180713;color:#fff}.hero{padding:28px 22px;background:linear-gradient(125deg,#760027,#e44886);border-radius:0 0 24px 24px}
+h1{font-size:38px;margin:6px 0}.tag{color:#ffd44d;font-weight:800}.panel{margin:16px;padding:18px;background:#222;border-radius:18px}
+.score{font-size:42px;font-weight:900;color:#ffd44d}.muted{color:#aaa}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+button{border:0;border-radius:12px;padding:17px;background:#39465a;color:white;font-size:22px;font-weight:800}
+button:active{transform:scale(.97)}.wide{width:100%;margin-top:12px;font-size:16px}
+</style></head>
+<body>
+<header class="hero"><div class="tag">👑 ELITE CRICKET BOT</div><h1>Live Match</h1><div>Ball by ball, as it happens</div></header>
+<section class="panel"><div class="muted">DEMO SCOREBOARD · Connect Telegram bot API for live data</div><div class="score" id="score">0/0</div><div id="overs">0.0 Overs</div><p>🏏 Batter: <b id="batter">—</b></p><p>🥎 Bowler: <b id="bowler">—</b></p></section>
+<section class="panel"><h2>Quick scoring</h2><div class="grid" id="runs"></div><button class="wide" onclick="resetDemo()">Reset demo</button></section>
+<script>
+let score=0,wickets=0,balls=0;const root=document.getElementById('runs');
+for(let n=0;n<=6;n++){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{score+=n;balls++;render()};root.appendChild(b)}
+function render(){document.getElementById('score').textContent=score+'/'+wickets;document.getElementById('overs').textContent=Math.floor(balls/6)+'.'+(balls%6)+' Overs'}
+function resetDemo(){score=0;wickets=0;balls=0;render()}render();
+</script></body></html>
