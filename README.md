@@ -1,6 +1,6 @@
-# Elite Cricket Bot — Makda Cricket Bot
+ Makda Cricket Bot
 
-A Telegram group cricket game bot based on the nine supplied screenshots. This project extends the public starter repository while retaining its Python Telegram Bot + SQLite approach and owner/sudo model.
+A Telegram group cricket game bot. This project extends the public starter repository while retaining its Python Telegram Bot + SQLite approach and owner/sudo model.
 
 ## Included
 
