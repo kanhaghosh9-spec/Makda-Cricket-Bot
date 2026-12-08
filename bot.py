@@ -176,22 +176,42 @@ async def private_bowling(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not result.startswith("Choice locked"):
         await context.bot.send_message(chat_id, result)
 
-async def main():
+
+def main():
     if not BOT_TOKEN:
         raise RuntimeError("Set BOT_TOKEN in your hosting environment.")
+
     init_db()
+
     app = Application.builder().token(BOT_TOKEN).build()
+
     for command, callback in [
-        ("start", start), ("startcricket", startcricket), ("join", join),
-        ("score", score), ("teams", teams), ("batting", batting),
-        ("makda", sudo_grant), ("makdi", sudo_grant), ("rmsudo", rmsudo),
-        ("setmedia", setmedia), ("showmedia", showmedia), ("media_keys", media_keys)
+        ("start", start),
+        ("startcricket", startcricket),
+        ("join", join),
+        ("score", score),
+        ("teams", teams),
+        ("batting", batting),
+        ("makda", sudo_grant),
+        ("makdi", sudo_grant),
+        ("rmsudo", rmsudo),
+        ("setmedia", setmedia),
+        ("showmedia", showmedia),
+        ("media_keys", media_keys)
     ]:
         app.add_handler(CommandHandler(command, callback))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, private_bowling))
-    logging.info("Makda Cricket Bot bot starting")
-    await app.run_polling()
+
+    app.add_handler(
+        MessageHandler(
+            filters.TEXT & ~filters.COMMAND,
+            private_bowling
+        )
+    )
+
+    logging.info("Makda Cricket Bot starting")
+    app.run_polling()
+
 
 if __name__ == "__main__":
-    import asyncio
-    asyncio.run(main())
+    main()
+
